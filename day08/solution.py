@@ -14,14 +14,27 @@ NEW_ROWS = [
     {"id": 4, "category": "billing", "priority": 5, "sentiment": "pos"},
 ]
 
+
 def null_rate(rows, field):
-    """Fraction of rows whose `field` is None or empty string, round(.,2)."""
-    raise NotImplementedError
+    """Return the fraction of rows with a missing, None, or empty field."""
+    if not rows:
+        return 0.0
+
+    null_count = sum(row.get(field) in (None, "") for row in rows)
+    return round(null_count / len(rows), 2)
+
 
 def is_fresh(rows, now_ts, max_age_sec):
     """True if (now_ts - latest row ts) <= max_age_sec; False on empty input."""
-    raise NotImplementedError
+    if not rows:
+        return False
+
+    latest_ts = max(row["ts"] for row in rows)
+    return now_ts - latest_ts <= max_age_sec
+
 
 def schema_drift(old_rows, new_rows):
     """Return (sorted added keys, sorted removed keys) between two row-sets."""
-    raise NotImplementedError
+    old_keys = {key for row in old_rows for key in row}
+    new_keys = {key for row in new_rows for key in row}
+    return sorted(new_keys - old_keys), sorted(old_keys - new_keys)
