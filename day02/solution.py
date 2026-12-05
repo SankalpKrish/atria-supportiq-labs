@@ -32,3 +32,12 @@ def raises_not_found(orders, order_id):
         return True
 
     return False
+
+
+def _raise_value():
+    """Check that an empty order ID raises ValueError."""
+    try:
+        lookup_order([], "")
+    except ValueError:
+        return True
+    return False
