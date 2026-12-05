@@ -4,7 +4,7 @@ class OrderNotFoundError(Exception):
 
 def lookup_order(orders, order_id):
     """Return the order with ``order_id`` or raise a typed error."""
-    if not isinstance(order_id, str) or not order_id:
+    if not isinstance(order_id, str) or not order_id.strip():
         raise ValueError("order_id must be a non-empty string")
 
     for order in orders:

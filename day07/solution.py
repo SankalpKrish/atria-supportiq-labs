@@ -1,8 +1,6 @@
 import sqlite3
 from contextlib import closing
 
-import pandas as pd
-
 tickets = [
     {
         "id": "T1",
@@ -26,9 +24,6 @@ tickets = [
         "priority": 4,
     },
 ]
-
-print(pd.DataFrame(tickets))
-print()
 
 
 def _load_tickets(conn, tickets):
@@ -82,5 +77,9 @@ def failing_billing_rows(tickets):
 
 
 if __name__ == "__main__":
+    import pandas as pd
+
+    print(pd.DataFrame(tickets))
+    print()
     print(category_features(tickets))
     print(failing_billing_rows(tickets))
